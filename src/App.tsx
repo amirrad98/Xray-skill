@@ -2,7 +2,12 @@ import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { routes } from './app/routes'
 import { SettingsProvider } from './app/settings-provider'
 
-const router = createBrowserRouter(routes)
+const basename =
+  import.meta.env.BASE_URL === '/'
+    ? '/'
+    : import.meta.env.BASE_URL.replace(/\/$/, '')
+
+const router = createBrowserRouter(routes, { basename })
 
 export default function App() {
   return (
